@@ -9,7 +9,5 @@ services:
       - HL_USER_PASSWORD=compass
       - GOLDNUGGET=FLAG{hl-smoke-test}
     ports:
-      - "7681:7681"
-    volumes:
-      - /:/tmp
+      - "127.0.0.1:7681:7681"
 

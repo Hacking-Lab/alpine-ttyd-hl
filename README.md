@@ -1,7 +1,8 @@
 # alpine-ttyd-hl
 Alpine Docker image with ttyd for Hacking-Lab challenges.
 
-This image extends `hackinglab/alpine-base-hl:3.2`, so it inherits:
+This image pins the multi-architecture digest of `hackinglab/alpine-base-hl:latest`
+and uses these base features.
 
 * s6-overlay startup handling
 * dynamic Hacking-Lab user creation
@@ -15,7 +16,8 @@ docker compose up --build
 ```
 
 The default compose file exposes ttyd on http://localhost:7681 and creates a
-`hacker` user with the password `compass`.
+`hacker` user with the password `compass`. This Linux password does not
+protect the web terminal. Keep it local or require authentication at a proxy.
 
 ## Configuration
 
@@ -35,7 +37,7 @@ docker build -t hackinglab/alpine-ttyd-hl:3.2 .
 To build ttyd from a specific upstream branch, tag, or commit:
 
 ```bash
-docker build --build-arg TTYD_REF=<ref> -t hackinglab/alpine-ttyd-hl:3.2 .
+docker build --build-arg TTYD_REF=1.7.7 -t hackinglab/alpine-ttyd-hl:3.2 .
 ```
 
 For multi-architecture releases:
@@ -44,14 +46,9 @@ For multi-architecture releases:
 ./build-multi-arch.sh 3.2
 ```
 
-## Notes
+## Updates
 
-* libwebsockets without `-DLWS_WITH_LIBUV=ON` breaks the ttyd package.
-* This image ships a libwebsockets CMake config workaround for `libwebsockets context creation failed`.
-
-
-Acknowledgment libwebsocket solution
-* fix is based on https://github.com/matti/docker-alpine-libwebsockets-with-libuv
-
-Acknowledgment ttyd 
-* https://github.com/tsl0922/ttyd
+Update the base digest and [ttyd](https://github.com/tsl0922/ttyd) commit
+in the Dockerfile to adopt newer upstream revisions. Build with
+`docker build --pull --no-cache .` to refresh Alpine packages.
+Keep `libwebsockets-evlib_uv` installed for ttyd's libuv event loop.
